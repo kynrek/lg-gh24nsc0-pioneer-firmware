@@ -2,7 +2,7 @@
 
 Scripts for putting the main firmware of a Pioneer DVR-S21 (PR00) on an LG GH24NSC0 DVD writer, while keeping the LG drive's own boot loader, serial number and calibration.
 
-**Why:** with LG firmware, my two GH24NSC0s could return blocks of zeros **with no error** when any copy of MakeMKV started or scanned while they were reading. The rip looked fine but had holes in it. With the Pioneer firmware, one full test rip on each drive was identical to a known good copy while scans ran the whole time.
+**Why:** with LG firmware, my two GH24NSC0s could return blocks of zeros **with no error** when any copy of MakeMKV started or scanned while they were reading. The rip looked fine but had holes in it. With the Pioneer firmware, one full test rip on each drive was identical to a known good copy while scans ran the whole time, and a second rip on each had no blank sectors with 13 drives ripping at once.
 
 **Who this is for:** anyone with a GH24NSC0 that has the same fault and who wants to try the same fix on their own drive. I'm sharing what I learned, the scripts and the test results so you don't have to work it all out again.
 
@@ -95,7 +95,11 @@ The write sequence follows LG's signed GH24NSD5 updater. It is described at the 
 | LK00 | 69 false blank blocks in one full read during scans | Full MakeMKV rip during 25 scans: no blanks, MD5 identical to the good copy |
 | LI00 | 11 holes (352 sectors) in one MakeMKV rip | Full MakeMKV rip during 19 scans: no blanks, MD5 identical to the good copy |
 
-That is one disc per drive, with no more than two optical drives connected. The drives still pause for about 3 seconds at a time during scans, but the data has been correct.
+Those test rips were done with no more than two optical drives connected.
+
+**With everything running:** both flashed drives then ripped a different full DVD each while 11 other drives were ripping, and MakeMKV was started 15 more times on the other drives. Neither rip had read errors or blank sectors in the video files. There was no older copy to compare these with.
+
+That is still only two full discs per drive. The drives still pause for about 3 seconds at a time during scans, but the data has been correct.
 
 ## How these scripts were tested
 
