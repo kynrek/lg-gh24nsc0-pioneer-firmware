@@ -21,6 +21,16 @@ If you try this, please open an issue and say how it went, good or bad. Include 
 
 ## Read this first
 
+> ### ⚠️ Never flash one drive's complete dump onto another drive
+>
+> **Calibration belongs to one individual drive.** It is set for that drive's own laser and pickup, so treat it as different on every drive, **even two of the same model**. This applies to LG to LG, Pioneer to LG and Pioneer to Pioneer.
+>
+> A complete dump also contains the calibration and serial number of the drive it came from. Flashing it onto another drive overwrites that drive's own, and it may no longer read discs.
+>
+> - **Dump the drive you are going to flash first, and keep that backup.** It is the only copy of its calibration.
+> - **Only flash the image `build_hybrid.py` makes from that same drive's dump.** It takes only the main firmware from the Pioneer and keeps the LG drive's own boot loader, serial number and calibration.
+> - **Never flash the Pioneer dump itself**, and never reuse an image built for another drive.
+
 - **This can permanently kill your drive.** If the new firmware starts and then hangs, I know of no way to recover it over USB.
 - **It has been done on two drives only:** one GH24NSC0 LK00 (MT1862, service code NSC0, board JR20) and one GH24NSC0 LI00 (MT186A, NSD0, JR22).
 - **Restoring the original LG firmware has never been tried.** Burning and CDs are untested too.
