@@ -52,7 +52,7 @@ Both drives are sold as GH24NSC0 but are different inside. **These instructions 
 | | Drive A | Drive B |
 |---|---|---|
 | Firmware before | **LK00** | **LI00** |
-| Look of mine | "Super Multi", silver front | All black, "M-Disc" |
+| Front of mine | Silver M-Disc, LG and Super Multi logos | All-black cover with just the M-Disc and LG logos |
 | Made | Nov 2014 firmware | Jun 2015 firmware |
 | Boot loader / service code / board | MT1862 / NSC0 / JR20 | MT186A / NSD0 / JR22 |
 | Same platform as the Pioneer DVR-S21? | No, an older one | Yes |
