@@ -4,6 +4,21 @@ Scripts for putting the main firmware of a Pioneer DVR-S21 (PR00) on an LG GH24N
 
 **Why:** with LG firmware, my two GH24NSC0s could return blocks of zeros **with no error** when any copy of MakeMKV started or scanned while they were reading. The rip looked fine but had holes in it. With the Pioneer firmware, one full test rip on each drive was identical to a known good copy while scans ran the whole time.
 
+**Who this is for:** anyone with a GH24NSC0 that has the same fault and who wants to try the same fix on their own drive. I'm sharing what I learned, the scripts and the test results so you don't have to work it all out again.
+
+## My experience
+
+I rip my DVD collection with about 14 USB optical drives running at once. My two GH24NSC0s kept producing rips with missing data, while my four Pioneer DVR-S21s never showed this fault.
+
+- **Finding the cause.** At first the holes looked random, and it was easy to blame the discs. But reading the same spot again gave the right data. In one test on both drives I counted 48 false blanks: all of them came during MakeMKV scans, and none came between scans. MakeMKV probes every optical drive when it starts or scans, including drives that are busy.
+- **What didn't help.** MakeMKV's `--noscan`, `disc:N` and `dev:X:` options still disturbed the other drives. Neither LG firmware accepted the command that turns off "Jamless Play" on some LG Blu-ray drives. I found no official firmware update for this model.
+- **Why the Pioneer firmware.** The DVR-S21 is a rebadged LG. Its boot loader contains the name GH24NSD0, and my LI00 drive is on that same platform.
+- **The first drive (LI00).** It was the closer match, so I flashed it first. It worked, and a full rip during scans came out perfect.
+- **The second drive (LK00).** Same model name, but an older chip and board. I first checked that its boot loader would unpack the Pioneer firmware. It was still a gamble, and it worked too.
+- **If you don't want to flash.** Don't start or scan with MakeMKV while the drive is reading, or use a reader that re-reads every all-zero 16-sector block. That gave me a perfect copy from the LK00 drive on its original firmware.
+
+If you try this, please open an issue and say how it went, good or bad. Include the firmware version and the service code on the label, but not your serial number or any firmware files.
+
 ## Read this first
 
 - **This can permanently kill your drive.** If the new firmware starts and then hangs, I know of no way to recover it over USB.
