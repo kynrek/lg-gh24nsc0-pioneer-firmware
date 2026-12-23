@@ -11,7 +11,7 @@ Scripts for putting the main firmware of a Pioneer DVR-S21 (PR00) on an LG GH24N
 I rip my DVD collection with about 14 USB optical drives running at once. My two GH24NSC0s kept producing rips with missing data, while my four Pioneer DVR-S21s never showed this fault.
 
 - **Finding the cause.** At first the holes looked random, and it was easy to blame the discs. But reading the same spot again gave the right data. In one test on both drives I counted 48 false blanks: all of them came during MakeMKV scans, and none came between scans. MakeMKV probes every optical drive when it starts or scans, including drives that are busy.
-- **What didn't help.** MakeMKV's `--noscan`, `disc:N` and `dev:X:` options still disturbed the other drives. Neither LG firmware accepted the command that turns off "Jamless Play" on some LG Blu-ray drives. I found no official firmware update for this model.
+- **What didn't help.** MakeMKV's `--noscan`, `disc:N` and `dev:X:` options still disturbed the other drives. **I could not turn off LG's "Jamless Play".** I suspected it because it is meant to keep playback going past bad spots. I sent the command that switches it off on some LG Blu-ray drives, but both LG firmwares rejected it with an error (05/24/00), and I found no switch for it in the LG or Pioneer firmware. So I can't say whether Jamless Play is the cause. I found no official firmware update for this model.
 - **Why the Pioneer firmware.** The DVR-S21 is a rebadged LG. Its boot loader contains the name GH24NSD0, and my LI00 drive is on that same platform.
 - **The first drive (LI00).** It was the closer match, so I flashed it first. It worked, and a full rip during scans came out perfect.
 - **The second drive (LK00).** Same model name, but an older chip and board. I first checked that its boot loader would unpack the Pioneer firmware. It was still a gamble, and it worked too.
@@ -45,8 +45,29 @@ If you try this, please open an issue and say how it went, good or bad. Include 
 | `scan_test.py` | Reads a DVD while MakeMKV scans run, and counts false blanks | No |
 | `sptd.py` | Sends SCSI commands through Windows; used by the others | - |
 
-## Steps
+## Which drive do you have?
 
+Both drives are sold as GH24NSC0 but are different inside. **These instructions cover both.** To see your firmware version, open Windows Device Manager, then the drive's Properties > Details > Hardware Ids; it ends in `LK00` or `LI00`. `build_hybrid.py` also prints the boot loader and service code from your dump, and stops if the firmware is not one of these two.
+
+| | Drive A | Drive B |
+|---|---|---|
+| Firmware before | **LK00** | **LI00** |
+| Look of mine | "Super Multi", silver front | All black, "M-Disc" |
+| Made | Nov 2014 firmware | Jun 2015 firmware |
+| Boot loader / service code / board | MT1862 / NSC0 / JR20 | MT186A / NSD0 / JR22 |
+| Same platform as the Pioneer DVR-S21? | No, an older one | Yes |
+| Risk | **Higher** | Lower, but still real |
+| Revision in the image you build | LK01 | LI01 |
+| Result on my drive | Works | Works |
+
+**The commands are the same for both drives.** `build_hybrid.py` keeps your own drive's boot loader, serial number and calibration, so what differs is the backup you feed it:
+
+- **Drive A (LK00):** use the LK00 drive's own dump as `lg_backup.bin`. Its boot loader unpacks the Pioneer firmware even though the platform is older, but the two firmwares use slightly different chip registers. Mine worked; that's one drive.
+- **Drive B (LI00):** use the LI00 drive's own dump as `lg_backup.bin`. If you have both drives, flash this one first.
+- **Never use one drive's image on the other**, even if both are GH24NSC0s. Build a separate image for each.
+- **Any other firmware version or service code:** not tested. Don't assume it works.
+
+## Steps
 The examples use `X` for the LG and `P` for the Pioneer.
 
 1. **See if your drive has the fault.** Put in a DVD and run:
