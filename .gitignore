@@ -1,0 +1,6 @@
+# Never commit firmware: it is copyrighted and holds a drive's serial number and calibration
+*.bin
+*.rom
+*.iso
+*.log
+__pycache__/
