@@ -21,16 +21,14 @@ If you try this, please open an issue and say how it went, good or bad. Include 
 
 ## Read this first
 
-> ### ⚠️ Never flash one drive's complete dump onto another drive
+> ### ⚠️ Don't flash a firmware dump straight onto another drive. Use the scripts to build one for your drive.
 >
-> **Calibration belongs to one individual drive.** It is set for that drive's own laser and pickup, so treat it as different on every drive, **even two of the same model**. This applies to LG to LG, Pioneer to LG and Pioneer to Pioneer.
+> **Calibration belongs to one individual drive.** It is set for that drive's own laser and pickup, so treat it as different on every drive, **even two of the same model**, LG or Pioneer.
 >
-> A complete dump also contains the calibration and serial number of the drive it came from. Flashing it onto another drive overwrites that drive's own, and it may no longer read discs.
+> - ❌ **Don't:** take the exact firmware file dumped from one drive and flash it onto another. It carries the first drive's calibration and serial number, would overwrite your drive's own, and your drive may no longer read discs.
+> - ✅ **Do:** dump your own LG drive with `dump.py`, then run `build_hybrid.py`. It makes a new image for that one drive: **your drive's own calibration, serial number and boot loader are copied in from your dump**, and only the main firmware comes from the Pioneer.
 >
-> - **Dump the drive you are going to flash first, and keep that backup.** It is the only copy of its calibration.
-> - **Only flash the image `build_hybrid.py` makes from that same drive's dump.** It takes only the main firmware from the Pioneer and keeps the LG drive's own boot loader, serial number and calibration.
-> - **Never flash the Pioneer dump itself**, and never reuse an image built for another drive.
-
+> `flash.py` compares the image with your backup and with the drive itself, and refuses to write if the calibration, serial number or boot loader doesn't match. Build a separate image for each drive, and keep your original dump: it is the only copy of your drive's calibration.
 - **This can permanently kill your drive.** If the new firmware starts and then hangs, I know of no way to recover it over USB.
 - **It has been done on two drives only:** one GH24NSC0 LK00 (MT1862, service code NSC0, board JR20) and one GH24NSC0 LI00 (MT186A, NSD0, JR22).
 - **Restoring the original LG firmware has never been tried.** Burning and CDs are untested too.
