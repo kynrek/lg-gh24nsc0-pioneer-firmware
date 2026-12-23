@@ -29,6 +29,7 @@ If you try this, please open an issue and say how it went, good or bad. Include 
 > - ✅ **Do:** dump your own LG drive with `dump.py`, then run `build_hybrid.py`. It makes a new image for that one drive: **your drive's own calibration, serial number and boot loader are copied in from your dump**, and only the main firmware comes from the Pioneer.
 >
 > `flash.py` compares the image with your backup and with the drive itself, and refuses to write if the calibration, serial number or boot loader doesn't match. Build a separate image for each drive, and keep your original dump: it is the only copy of your drive's calibration.
+
 - **This can permanently kill your drive.** If the new firmware starts and then hangs, I know of no way to recover it over USB.
 - **It has been done on two drives only:** one GH24NSC0 LK00 (MT1862, service code NSC0, board JR20) and one GH24NSC0 LI00 (MT186A, NSD0, JR22).
 - **Restoring the original LG firmware has never been tried.** Burning and CDs are untested too.
