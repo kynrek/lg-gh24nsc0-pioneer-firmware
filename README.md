@@ -102,3 +102,7 @@ That is one disc per drive, with no more than two optical drives connected. The 
 These are cleaned-up versions of the scripts I used. `build_hybrid.py` produces exactly the two images I flashed. Against a simulated drive, `flash.py` sends exactly the same write commands as the script I used on the LK00 drive. **The cleaned-up versions themselves have not been run on a real drive yet.**
 
 The firmware analysis and scripts were made with the help of Claude Code.
+
+## Licence
+
+The scripts and text are under the [MIT licence](LICENSE). It does not cover any Pioneer or LG firmware.
